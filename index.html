@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D 星空模擬器</title>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="space"></canvas>
+      <button
+        id="fullscreenToggle"
+        class="fullscreen-button"
+        type="button"
+        aria-label="進入全螢幕"
+        title="進入全螢幕"
+      >
+        ⛶
+      </button>
+      <section class="hud" aria-label="星空模擬控制台">
+        <button
+          id="toggleHud"
+          class="hud-toggle"
+          type="button"
+          aria-label="收合控制面板"
+          aria-expanded="true"
+          title="收合控制面板"
+        >
+          ☰
+        </button>
+        <div class="status">
+          <p class="eyebrow">Earth Sky View</p>
+          <h1>地球仰望星空</h1>
+          <div class="metrics">
+            <span><strong id="starCount">0</strong> stars</span>
+            <span><strong id="timeReadout">1.0x</strong> time</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <label class="control">
+            <span>時間速度</span>
+            <input id="speed" type="range" min="0" max="5" step="0.1" value="1" />
+          </label>
+          <label class="control">
+            <span>星星數量</span>
+            <input id="density" type="range" min="5000" max="20000" step="500" value="14000" />
+          </label>
+          <label class="control">
+            <span>流星頻率</span>
+            <input id="meteorRate" type="range" min="0" max="1" step="0.05" value="0.35" />
+          </label>
+          <label class="switch">
+            <input id="nebulaToggle" type="checkbox" checked />
+            <span>銀河</span>
+          </label>
+          <label class="switch">
+            <input id="orbitToggle" type="checkbox" checked />
+            <span>地平線</span>
+          </label>
+          <label class="switch">
+            <input id="constellationToggle" type="checkbox" checked />
+            <span>星座</span>
+          </label>
+          <button id="resetView" class="icon-button" type="button" aria-label="重設視角" title="重設視角">
+            ⟳
+          </button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
